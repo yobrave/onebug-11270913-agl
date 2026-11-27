@@ -15,7 +15,7 @@ def carry() -> dict:
     root = pathlib.Path(__file__).resolve().parent
     excuse = (root / "entry.txt").read_text(encoding="utf-8").strip()
     size = len(excuse)
-    fits = BOUNDS["low"] <= size <= BOUNDS["high"]
+    fits = BOUNDS["low"] <= size <= BOUNDS["high"] and bool(excuse)
     if fits:
         out = envelope()
         out.mkdir(parents=True, exist_ok=True)
